@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Professional CV Generator</h1>
+            <p>Fill in your details and create a professional CV in minutes</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <div class="auto-fill-section">
+                    <h3>Auto-Fill Options</h3>
+                    <div class="auto-fill-buttons">
+                        <button type="button" id="auto-fill-sample" class="btn-primary">Fill with Sample Data</button>
+                        <button type="button" id="auto-fill-clear" class="btn-secondary">Clear All</button>
+                    </div>
+                </div>
+
+                <h2>Personal Information</h2>
+                
+                <div class="photo-upload">
+                    <img id="photo-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ecf0f1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='14' fill='%23999'%3EPhoto%3C/text%3E%3C/svg%3E" alt="Photo Preview" class="photo-preview">
+                    <div>
+                        <input type="file" id="photo-upload" accept="image/*" style="display: none;">
+                        <button type="button" id="upload-photo-btn" class="btn-secondary">Upload Photo</button>
+                        <div style="font-size: 12px; color: #777; margin-top: 5px;">Recommended: Square image, max 2MB</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Nuwan Prabhath">
+                </div>
+                
+                <div class="form-group">
+                    <label for="profession">Profession</label>
+                    <input type="text" id="profession" placeholder="Full Stack Developer">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth</label>
+                        <input type="date" id="dateOfBirth">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="civilState">Civil State</label>
+                    <select id="civilState">
+                        <option value="">Select</option>
+                        <option value="Single">Single</option>
+                        <option value="Married">Married</option>
+                        <option value="Divorced">Divorced</option>
+                        <option value="Widowed">Widowed</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" placeholder="Aratugaswela, Namaloya, Dambagalla"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" placeholder="078 3843082">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="nuwan.prabhath@example.com">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn Profile (Optional)</label>
+                    <input type="url" id="linkedin" placeholder="https://linkedin.com/in/nuwanprabhath">
+                </div>
+                
+                <h2>Education</h2>
+                <div id="education-section">
+                    <div class="education-entry">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>University/Institution</label>
+                                <input type="text" placeholder="University of Vavuniya">
+                            </div>
+                            <div class="form-group">
+                                <label>Degree</label>
+                                <input type="text" placeholder="Bachelor of Information and Communication Technology">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Field of Study</label>
+                                <input type="text" placeholder="Information and Communication Technology">
+                            </div>
+                            <div class="form-group">
+                                <label>Graduation Status</label>
+                                <select>
+                                    <option value="Graduated">Graduated</option>
+                                    <option value="Undergraduate">Undergraduate</option>
+                                    <option value="Postgraduate">Postgraduate</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="month">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="month">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>GPA (Optional)</label>
+                            <input type="text" placeholder="3.5/4.0">
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="add-education" class="btn-secondary">Add Another Education</button>
+                
+                <h2>Exam Results</h2>
+                
+                <div class="exam-section">
+                    <h3>Ordinary Level (O/L)</h3>
+                    <table id="ol-exam-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Grade</th>
+                                <th>Year</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- O/L exam results will be added here -->
+                        </tbody>
+                    </table>
+                    <button type="button" id="add-ol-exam" class="btn-secondary">Add O/L Result</button>
+                </div>
+                
+                <div class="exam-section">
+                    <h3>Advanced Level (A/L)</h3>
+                    <table id="al-exam-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Grade</th>
+                                <th>Year</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- A/L exam results will be added here -->
+                        </tbody>
+                    </table>
+                    <button type="button" id="add-al-exam" class="btn-secondary">Add A/L Result</button>
+                </div>
+                
+                <h2>Work Experience</h2>
+                <div id="experience-section">
+                    <div class="experience-entry">
+                        <div class="form-group">
+                            <label>Job Title</label>
+                            <input type="text" placeholder="Full Stack Developer">
+                        </div>
+                        <div class="form-group">
+                            <label>Company</label>
+                            <input type="text" placeholder="Tech Solutions Lanka">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="month">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="month">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Job Description</label>
+                            <textarea placeholder="Describe your responsibilities and achievements"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="add-experience" class="btn-secondary">Add Another Experience</button>
+                
+                <h2>Skills</h2>
+                <div class="form-group">
+                    <label for="skills">Skills (comma separated)</label>
+                    <textarea id="skills" placeholder="JavaScript, HTML, CSS, React, Node.js, MongoDB, Git"></textarea>
+                </div>
+                
+                <h2>Customization</h2>
+                <div class="form-group">
+                    <label>Template</label>
+                    <div class="template-options">
+                        <div class="template-option active" data-template="modern">Modern</div>
+                        <div class="template-option" data-template="classic">Classic</div>
+                        <div class="template-option" data-template="creative">Creative</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Color Scheme</label>
+                    <div class="color-options">
+                        <div class="color-option active" data-color="blue" style="background-color: #3498db;"></div>
+                        <div class="color-option" data-color="green" style="background-color: #2ecc71;"></div>
+                        <div class="color-option" data-color="purple" style="background-color: #9b59b6;"></div>
+                        <div class="color-option" data-color="red" style="background-color: #e74c3c;"></div>
+                        <div class="color-option" data-color="orange" style="background-color: #e67e22;"></div>
+                        <div class="color-option" data-color="teal" style="background-color: #1abc9c;"></div>
+                        <div class="color-option" data-color="indigo" style="background-color: #34495e;"></div>
+                        <div class="color-option" data-color="pink" style="background-color: #e84393;"></div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button type="button" id="preview-btn" class="btn-primary">Preview CV</button>
+                    <button type="button" id="download-btn" class="btn-primary">Download CV</button>
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <h2>CV Preview</h2>
+                <div id="cv-preview" class="cv-preview">
+                    <!-- CV preview will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
